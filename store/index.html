@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#131921">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <title>ElectroProjects Store</title>
   <style>
     :root{--primary:#131921;--secondary:#232f3e;--accent:#febd69;--cta:#ffd814;--bg:#f3f3f3}
@@ -49,6 +51,7 @@
     function tab(v,b){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.getElementById(v==="home"?"home":"cartView").classList.add("active");b.classList.add("active")}
     function checkout(){alert("Order received! Your custom parts and delivery estimate have been saved.");cart=[];ui();tab("home",document.querySelector("nav button"))}
     render();ui()
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
 </body>
 </html>
